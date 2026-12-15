@@ -52,7 +52,8 @@ section{padding:34px 0;border-top:1px solid var(--line)}
 .nav a:hover{background:var(--soft);color:var(--ink)}
 
 /* direction switching */
-body[data-dir=gn] .en, body[data-dir=en] .gn{display:none}
+section[data-dir=gn] .en, section[data-dir=en] .gn{display:none}
+.seg{width:max-content;max-width:100%;margin:6px 0 14px}
 .tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--soft);border:1px solid var(--line);color:var(--mute);vertical-align:middle}
 
 /* cards */
@@ -127,7 +128,7 @@ footer{padding:26px 0 40px;color:var(--mute);font-size:14px;border-top:1px solid
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
 </head>
-<body data-dir="gn">
+<body>
 
 <header class="hero">
  <div class="w">
@@ -145,10 +146,6 @@ footer{padding:26px 0 40px;color:var(--mute);font-size:14px;border-top:1px solid
 
 <div class="bar">
  <div class="w">
-  <div class="seg" role="group" aria-label="Направление">
-   <button id="b-gn" data-d="gn" aria-pressed="true">ГастроНорма</button>
-   <button id="b-en" data-d="en" aria-pressed="false">Данил и Enter</button>
-  </div>
   <nav class="nav" aria-label="Разделы">
    <a href="#nuzhno">Что нужно</a><a href="#voprosy">Вопросы</a><a href="#ca">Аудитория</a><a href="#golos">Голос</a><a href="#konk">Конкуренты</a><a href="#temy">Темы</a><a href="#voronka">Воронка</a><a href="#metki">Метки</a><a href="#plan">План</a>
   </nav>
@@ -208,9 +205,10 @@ footer{padding:26px 0 40px;color:var(--mute);font-size:14px;border-top:1px solid
 </section>
 
 <!-- АУДИТОРИЯ -->
-<section id="ca">
+<section id="ca" data-dir="gn">
  <div class="w">
-  <h2>Аудитория <span class="tag gn">ГастроНорма</span><span class="tag en">Данил и Enter</span></h2>
+  <h2>Аудитория</h2>
+  <div class="seg" role="group" aria-label="Направление"><button id="ca-gn" data-d="gn" aria-pressed="true">ГастроНорма</button><button id="ca-en" data-d="en" aria-pressed="false">Данил и Enter</button></div>
   <p class="lead">Источники: 25 интервью с теми, кто не купил у ГастроНормы, интервью с клиенткой Enter, комментарии под роликами конкурентов.</p>
 
   <div class="gn">
@@ -263,9 +261,10 @@ footer{padding:26px 0 40px;color:var(--mute);font-size:14px;border-top:1px solid
 </section>
 
 <!-- ГОЛОС -->
-<section id="golos">
+<section id="golos" data-dir="gn">
  <div class="w">
-  <h2>Tone of voice <span class="tag gn">ГастроНорма</span><span class="tag en">Данил и Enter</span></h2>
+  <h2>Tone of voice</h2>
+  <div class="seg" role="group" aria-label="Направление"><button id="golos-gn" data-d="gn" aria-pressed="true">ГастроНорма</button><button id="golos-en" data-d="en" aria-pressed="false">Данил и Enter</button></div>
   <p class="lead">Собрала по 17 Вашим роликам и подкастам на YouTube, Telegram, подписям в Instagram и сайту ГастроНормы.</p>
 
   <div class="en">
@@ -318,9 +317,10 @@ footer{padding:26px 0 40px;color:var(--mute);font-size:14px;border-top:1px solid
 </section>
 
 <!-- КОНКУРЕНТЫ -->
-<section id="konk">
+<section id="konk" data-dir="gn">
  <div class="w">
-  <h2>Конкуренты <span class="tag gn">ГастроНорма</span><span class="tag en">Данил и Enter</span></h2>
+  <h2>Конкуренты</h2>
+  <div class="seg" role="group" aria-label="Направление"><button id="konk-gn" data-d="gn" aria-pressed="true">ГастроНорма</button><button id="konk-en" data-d="en" aria-pressed="false">Данил и Enter</button></div>
   <p class="lead">Смотрела профили, ролики за последние 6 месяцев и комментарии. Данные на 15-16 декабря.</p>
 
   <div class="gn">
@@ -352,9 +352,10 @@ footer{padding:26px 0 40px;color:var(--mute);font-size:14px;border-top:1px solid
 </section>
 
 <!-- ТЕМЫ -->
-<section id="temy">
+<section id="temy" data-dir="gn">
  <div class="w">
-  <h2>Темы на первые 2 недели <span class="tag gn">ГастроНорма</span><span class="tag en">Данил и Enter</span></h2>
+  <h2>Темы на первые 2 недели</h2>
+  <div class="seg" role="group" aria-label="Направление"><button id="temy-gn" data-d="gn" aria-pressed="true">ГастроНорма</button><button id="temy-en" data-d="en" aria-pressed="false">Данил и Enter</button></div>
   <p class="lead">Предлагаю темы, на которые у конкурентов уже есть хиты за последние полгода, в Вашей подаче и с фильтром по деньгам. Все снимаются в офисе, без гостей. Дни считаю от дня съёмки.</p>
 
   <div class="gn cal">
@@ -379,9 +380,10 @@ footer{padding:26px 0 40px;color:var(--mute);font-size:14px;border-top:1px solid
 </section>
 
 <!-- ВОРОНКА -->
-<section id="voronka">
+<section id="voronka" data-dir="gn">
  <div class="w">
-  <h2>Воронка <span class="tag gn">ГастроНорма</span><span class="tag en">Данил и Enter</span></h2>
+  <h2>Воронка</h2>
+  <div class="seg" role="group" aria-label="Направление"><button id="voronka-gn" data-d="gn" aria-pressed="true">ГастроНорма</button><button id="voronka-en" data-d="en" aria-pressed="false">Данил и Enter</button></div>
   <p class="lead">Два отдельных бота, по одному на направление. Бота делает Ваш сотрудник, ТЗ готовлю я.</p>
   <div class="two">
    <ol class="flow gn">
@@ -456,15 +458,14 @@ footer{padding:26px 0 40px;color:var(--mute);font-size:14px;border-top:1px solid
 
 <script>
 {
-const btns=[...document.querySelectorAll('.seg button')];
-function setDir(d){
- document.body.dataset.dir=d;
- btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===d?'true':'false'));
- try{localStorage.setItem('dir',d)}catch(e){}
+for(const g of document.querySelectorAll('.seg')){
+ const sec=g.closest('section');
+ g.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  sec.dataset.dir=b.dataset.d;
+  for(const x of g.querySelectorAll('button'))x.setAttribute('aria-pressed',x===b?'true':'false');
+ });
 }
-btns.forEach(b=>b.addEventListener('click',()=>setDir(b.dataset.d)));
-let saved=null;try{saved=localStorage.getItem('dir')}catch(e){}
-if(saved==='gn'||saved==='en')setDir(saved);
 }
 </script>
 </body>
