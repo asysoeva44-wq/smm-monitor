@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Монитор проекта SMM</title>
+<meta name="claude:search" content="Сводный монитор SMM-проекта для ресторанного консалтинга и бизнес-наставничества: что сделано, что нужно для запуска, открытые вопросы и план действий. Переключатель между двумя направлениями показывает аудиторию, голос бренда, конкурентов со ссылками, темы, воронку и метки. Белая страница с тёмно-красными акцентами и рукописными заголовками, удобна с телефона.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#141313);--ink:light-dark(#222222,#ecebea);--mute:light-dark(#5f5f66,#a9a8ad);
+--red:light-dark(#b41818,#ff5a50);--redbg:light-dark(#b41818,#7d1414);--soft:light-dark(#f4f4f7,#1e1d1d);--line:light-dark(#e3e3e8,#2e2d2d);
+--ok:light-dark(#1f7a4a,#5fd39a);--wait:light-dark(#9a6a00,#f0b84a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--red);text-underline-offset:3px}
+h1,h2,h3{font-family:Caveat,"Comic Sans MS",cursive;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:clamp(40px,8vw,64px)}
+h2{font-size:clamp(34px,6vw,46px);margin-bottom:6px}
+h3{font-size:28px;margin:18px 0 6px;color:var(--red)}
+p{margin:0 0 10px}
+ul{margin:6px 0 10px;padding-left:20px}li{margin:3px 0}
+.w{max-width:1100px;margin:0 auto;padding:0 max(16px,4vw)}
+section{padding:34px 0;border-top:1px solid var(--line)}
+.lead{color:var(--mute);margin-bottom:16px;max-width:68ch}
+
+/* hero */
+.hero{background:var(--redbg);color:#fff;padding:34px 0 30px}
+.hero a{color:#fff}
+.hero .sub{opacity:.85;margin-top:6px}
+.uline{display:block;width:min(320px,70%);height:14px;margin:8px 0 18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:8px}
+.stat{background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.35);border-radius:14px;padding:12px 14px}
+.stat b{display:block;font:700 40px/1 Caveat,cursive}
+.stat span{display:block;font-size:14px;opacity:.9}
+.stat b{margin:2px 0}
+
+/* sticky bar */
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .w{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding-top:8px;padding-bottom:8px}
+.seg{display:flex;background:var(--soft);border-radius:999px;padding:4px;border:1px solid var(--line)}
+.seg button{font:600 15px "Golos Text",sans-serif;border:0;background:none;color:var(--ink);padding:0 16px;min-height:40px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--red);color:#fff}
+.seg button:focus-visible,.nav a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.nav{display:flex;gap:6px;overflow-x:auto;flex:1 1 300px;scrollbar-width:none}
+.nav a{flex:none;font-size:14px;color:var(--mute);text-decoration:none;padding:8px 10px;border-radius:8px}
+.nav a:hover{background:var(--soft);color:var(--ink)}
+
+/* direction switching */
+body[data-dir=gn] .en, body[data-dir=en] .gn{display:none}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--soft);border:1px solid var(--line);color:var(--mute);vertical-align:middle}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.card{border:1.5px solid var(--line);border-radius:16px;padding:16px 18px;background:var(--bg)}
+.card.hot{border-color:var(--red);border-width:2px}
+.card h3{margin-top:0}
+.k{font:700 22px/1.2 Caveat,cursive;color:var(--red)}
+
+/* need list */
+.need{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.need li{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;border:2px solid var(--red);border-radius:14px;padding:12px 14px}
+.need i{font:700 30px/1 Caveat,cursive;color:var(--red);font-style:normal;text-align:center}
+.need b{display:block}
+.need span{color:var(--mute);font-size:15px}
+
+/* status */
+.status{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.status ul{list-style:none;padding:0}
+.status li{padding-left:24px;position:relative}
+.status li::before{position:absolute;left:0;font-weight:700}
+.done li::before{content:"✓";color:var(--ok)}
+.wait li::before{content:"○";color:var(--wait)}
+
+/* questions */
+.qs{counter-reset:q;list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.qs li{counter-increment:q;display:grid;grid-template-columns:36px 1fr;gap:8px;background:var(--soft);border-radius:14px;padding:12px 14px}
+.qs li::before{content:counter(q);font:700 30px/1 Caveat,cursive;color:var(--red)}
+.qs b{display:block;margin-bottom:2px}
+.qs p{margin:0;color:var(--mute);font-size:15px}
+
+/* say / not */
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+.yes h3{color:var(--ok)}.no h3{color:var(--red)}
+blockquote{margin:8px 0;padding:8px 12px;border-left:3px solid var(--red);background:var(--soft);border-radius:0 10px 10px 0;font-style:italic}
+
+/* competitors */
+.comp{display:grid;gap:10px}
+.co{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px}
+.co b{font-size:17px}
+.co .m{color:var(--mute);font-size:15px;margin:2px 0 6px}
+.links{display:flex;flex-wrap:wrap;gap:6px}
+.links a{font-size:14px;font-weight:600;text-decoration:none;border:1.5px solid var(--red);border-radius:999px;padding:6px 12px;min-height:36px;display:inline-flex;align-items:center}
+.links a:hover{background:var(--red);color:#fff}
+
+/* funnel */
+.flow{list-style:none;padding:0;margin:0;display:grid;gap:0}
+.flow li{position:relative;border:2px solid var(--ink);border-radius:14px;padding:10px 14px;margin-bottom:26px;background:var(--bg)}
+.flow li:not(:last-child)::after{content:"↓";position:absolute;left:50%;bottom:-27px;transform:translateX(-50%);font:700 26px/1 Caveat,cursive;color:var(--red)}
+.flow li b{display:block}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.split div{border:2px solid var(--line);border-radius:14px;padding:10px 12px;font-size:15px}
+.split div:first-child{border-color:var(--ok)}
+@media(max-width:420px){.split{grid-template-columns:1fr}}
+
+/* calendar */
+.cal{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;align-items:start;border-bottom:1px dashed var(--line);padding:8px 0}
+.row .d{font:700 22px/1.1 Caveat,cursive;color:var(--red)}
+.row small{display:block;color:var(--mute);font-size:13px}
+.cw{font-weight:700;color:var(--red);white-space:nowrap}
+
+/* plan steps */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.steps .card h3{font-size:26px}
+
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+.chain span{background:var(--soft);border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;font-size:14px;font-weight:600}
+.chain em{color:var(--red);font-style:normal;font-weight:700}
+.note{font-size:14px;color:var(--mute)}
+footer{padding:26px 0 40px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body data-dir="gn">
+
+<header class="hero">
+ <div class="w">
+  <h1>Монитор проекта</h1>
+  <svg class="uline" viewBox="0 0 320 14" aria-hidden="true"><path d="M3 9 C 70 3, 150 4, 220 7 S 300 10, 317 5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>
+  <p>Что сделано за 15-16 декабря и что дальше. Instagram, YouTube, Telegram и ВК для ГастроНормы и Вашего личного бренда с Enter.</p>
+  <div class="stats">
+   <div class="stat"><span>Разобрано</span><b>20+</b><span>конкурентов в Instagram и на YouTube</span></div>
+   <div class="stat"><span>Прочитано</span><b>~1 000</b><span>комментариев под 32 роликами</span></div>
+   <div class="stat"><span>Найдено</span><b>14</b><span>тем, которые доказанно заходят</span></div>
+   <div class="stat"><span>Построено</span><b>2</b><span>воронки: ГастроНорма и Enter</span></div>
+  </div>
+ </div>
+</header>
+
+<div class="bar">
+ <div class="w">
+  <div class="seg" role="group" aria-label="Направление">
+   <button id="b-gn" data-d="gn" aria-pressed="true">ГастроНорма</button>
+   <button id="b-en" data-d="en" aria-pressed="false">Данил и Enter</button>
+  </div>
+  <nav class="nav" aria-label="Разделы">
+   <a href="#nuzhno">Что нужно</a><a href="#voprosy">Вопросы</a><a href="#ca">Аудитория</a><a href="#golos">Голос</a><a href="#konk">Конкуренты</a><a href="#temy">Темы</a><a href="#voronka">Воронка</a><a href="#metki">Метки</a><a href="#plan">План</a>
+  </nav>
+ </div>
+</div>
+
+<main>
+<!-- СВОДКА -->
+<section id="svodka">
+ <div class="w">
+  <h2>Где мы сейчас</h2>
+  <div class="status one">
+   <div class="card done"><h3>Готово</h3><ul>
+    <li>Портреты аудитории ГастроНормы и Enter</li>
+    <li>Tone of voice: как звучат Ваши тексты и тексты ГастроНормы</li>
+    <li>Анализ конкурентов и их самых сильных роликов за полгода</li>
+    <li>Воронки для двух направлений</li>
+    <li>Новая схема меток и таблица-генератор ссылок</li>
+    <li>Предложение тем на первые 2 недели</li>
+   </ul></div>
+  </div>
+ </div>
+</section>
+
+<!-- НУЖНО -->
+<section id="nuzhno">
+ <div class="w">
+  <h2>Что нужно, чтобы идти дальше</h2>
+  <ol class="need">
+   <li><i>1</i><div><b>Создать платный аккаунт GPT или Claude ($100/мес)</b><span>Без него не можем начать монтаж коротких роликов.</span></div></li>
+   <li><i>2</i><div><b>Получить доступ к YouTube</b><span>Оба канала: ГастроНорма и личный. Нужен для упаковки, описаний и закреплённых комментариев.</span></div></li>
+   <li><i>3</i><div><b>Получить Битрикс на просмотр</b><span>Чтобы видеть, какие заявки пришли из соцсетей и какие из них квалифицированные.</span></div></li>
+   <li><i>4</i><div><b>Получить материалы мастер-класса Enter</b><span>Встраиваем его в воронку Enter.</span></div></li>
+   <li><i>5</i><div><b>Получить запись подкаста про отношения</b><span>Направление контента Enter: целостная личность → успех в бизнесе.</span></div></li>
+   <li><i>6</i><div><b>Согласовать темы и кодовые слова</b><span>Темы на первые 2 недели - в разделе «Темы». Кодовые слова, которые зритель пишет в комментариях: РАСЧЁТ для ГастроНормы и РАЗБОР для Enter.</span></div></li>
+   <li><i>7</i><div><b>Выбрать день съёмки в офисе</b><span>К нему подготовим сценарии.</span></div></li>
+   <li><i>8</i><div><b>Ответить на открытые вопросы</b><span>Они ниже.</span></div></li>
+  </ol>
+ </div>
+</section>
+
+<!-- ВОПРОСЫ -->
+<section id="voprosy">
+ <div class="w">
+  <h2>Открытые вопросы</h2>
+  <p class="lead">Ответьте, когда будет удобно. Можно голосом.</p>
+  <ol class="qs">
+   <li><div><b>Интервью с 5 действующими клиентами</b><p>Сейчас у нас есть разговоры только с теми, кто не купил. Предлагаем Вам поговорить по 15-20 минут с 5 клиентами Enter и ГастроНормы, вопросы подготовим мы. Их слова возьмём в ролики.</p></div></li>
+   <li><div><b>Объекты ГастроНормы</b><p>Нужны фото и видео открытых заведений, 3D-визуализации и чертежи, можно без названий. И какое число объектов фиксируем: на сайте есть 900+, 800+ и 400+.</p></div></li>
+   <li><div><b>Мастер-класс Enter</b><p>Можно звать на него из Telegram-канала, или он остаётся только через амбассадоров?</p></div></li>
+   <li><div><b>Roistat: сквозная аналитика у Вас уже есть</b><p>Roistat стоит на сайте ГастроНормы, и доступ к нему есть в таблице доступов. Похоже, данные просто никто не разбирал. Если он работает и оплачен, подключаем к нему соцсети и берём отчёты оттуда. Нужен доступ.</p></div></li>
+   <li><div><b>Заявки из рекламы ГастроНормы</b><p>Реклама в Instagram ведёт в анкету внутри приложения Meta, заявка остаётся в рекламном кабинете. Кто их забирает и доходят ли они до Битрикса? Предлагаем вести рекламу в ту же связку: кодовое слово → бот → Битрикс.</p></div></li>
+   <li><div><b>Rutube и закон о рекламе</b><p>С 1 января 2027 ФАС начинает штрафовать за рекламу в Telegram и YouTube. Предлагаем завести Rutube и для ГастроНормы и дублировать туда видео. Есть ли юрист, который подскажет, что можно оставлять в описаниях?</p></div></li>
+   <li><div><b>LinkedIn</b><p>Есть ли аккаунт у Вас или у ГастроНормы? Для зарубежных клиентов он может давать заявки.</p></div></li>
+  </ol>
+ </div>
+</section>
+
+<!-- АУДИТОРИЯ -->
+<section id="ca">
+ <div class="w">
+  <h2>Аудитория <span class="tag gn">ГастроНорма</span><span class="tag en">Данил и Enter</span></h2>
+  <p class="lead">Источники: 25 интервью с теми, кто не купил у ГастроНормы, интервью с клиенткой Enter, комментарии под роликами конкурентов.</p>
+
+  <div class="gn">
+   <div class="card hot" style="margin-bottom:14px"><span class="k">Наш клиент:</span> бюджет всего проекта <b>от 2,5 млн ₽</b>. Всё, что ниже, контент мягко отсекает.</div>
+   <div class="grid">
+    <div class="card"><h3>Инвестор в первое заведение</h3>
+     <p>35-55 лет, деньги из другого бизнеса или накопления, бюджет 3-15 млн, часто регион.</p>
+     <p><b>Боли:</b> помещение не подходит (электричество, вытяжка, СЭС), бюджет вырос в 2 раза, подрядчики срывают сроки, непонятно, окупится ли.</p>
+     <p><b>Хочет:</b> открыться быстро и без переделок, один ответственный за всё.</p>
+     <p><b>Двигает к заявке:</b> расчёт окупаемости, понятные этапы и сроки, примеры в похожем городе.</p></div>
+    <div class="card"><h3>Действующий ресторатор</h3>
+     <p>Работающее кафе или ресторан, выручка падает или нужно расширение.</p>
+     <p><b>Боли:</b> неудобная кухня, устаревший зал, гостей меньше.</p>
+     <p><b>Хочет:</b> обновиться поэтапно, без закрытия на полгода.</p></div>
+    <div class="card"><h3>«Уже вляпался»</h3>
+     <p>Взял помещение или начал стройку и понял, что что-то не так. Деньги уже в деле, поэтому это самые тёплые заявки.</p>
+     <p>Самый популярный вопрос под «5 ошибками» у Борисова: «что делать, если уже вляпался».</p></div>
+   </div>
+   <h3>Что видно из комментариев</h3>
+   <ul>
+    <li>Тема номер один - <b>помещение</b>: «проверьте до аренды».</li>
+    <li>Сами просят <b>разбор чертежей</b>: «побольше бы разбора чертежей на видео» - самый популярный комментарий под роликом ГастроНормы про кухню.</li>
+    <li>Под роликами ГастроНормы пишут «как с вами связаться?» и не получают ответа. Нужен закреплённый комментарий с призывом.</li>
+    <li>Возражения: «дорого», «сделаю сам», «в моём городе не сработает», «кто вы по специальности?».</li>
+   </ul>
+  </div>
+
+  <div class="en">
+   <div class="card hot" style="margin-bottom:14px"><span class="k">Наш клиент:</span> собственник с доходом <b>300 тыс.-1 млн в месяц</b> (группа) или <b>от 1 млн</b> (личное сопровождение).</div>
+   <div class="grid">
+    <div class="card"><h3>Собственник, на котором всё держится</h3>
+     <p>30-50 лет, команда 10-100 человек. Услуги, общепит, стройка, производство, торговля.</p>
+     <p><b>Боли:</b> хаос, текучка, сотрудники «делают как привыкли», делегированное возвращается обратно, нет времени на стратегию, выгорание.</p>
+     <p><b>Хочет:</b> чтобы работало без него, вернуть время и энергию.</p>
+     <p><b>Двигает к заявке:</b> Ваш офлайн-бизнес (Вы не теоретик), понятные схемы, разборы реальных бизнесов.</p></div>
+    <div class="card"><h3>Как говорит сам</h3>
+     <p>«Всё сыпется», «тушу пожары», «всё возвращается ко мне», «я сам узкое горлышко», «сотрудников надо постоянно пинать», «за всем следим, а выручки нет».</p>
+     <p><b>Возражения:</b> «у меня особый бизнес», «схемы огонь, но упираемся в человеческий фактор», «а у вас какой бизнес?».</p></div>
+    <div class="card"><h3>Рядом, но не наш</h3>
+     <p>Эксперты-одиночки на самозанятости. Покупают книгу и интенсив, но не наставничество. Контент специально для них не делаем.</p></div>
+   </div>
+   <h3>Что видно из комментариев</h3>
+   <ul>
+    <li>Ролики про «управление персоналом» без маркеров собственника собирают <b>наёмных сотрудников</b>: у Высоцкого больше половины популярных комментариев от подчинённых. Говорим именно с владельцем: «ваш бизнес», «ваша команда», выручка.</li>
+    <li>Собственники пишут под разборами реальных бизнесов и фильмами о компаниях. Сильнее всего цепляет ресторанная тема: фильм о «Кофемании» у Гребенюка набрал 1,27 млн.</li>
+    <li>Тема энергии и «человека целиком» - вход к Вам. Связываем её с бизнесом.</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<!-- ГОЛОС -->
+<section id="golos">
+ <div class="w">
+  <h2>Tone of voice <span class="tag gn">ГастроНорма</span><span class="tag en">Данил и Enter</span></h2>
+  <p class="lead">Собрали по 17 Вашим роликам и подкастам на YouTube, Telegram, подписям в Instagram и сайту ГастроНормы.</p>
+
+  <div class="en">
+   <div class="grid">
+    <div class="card"><h3>Практик, а не теоретик</h3><blockquote>«Разговоров может быть много. Деньги либо есть, либо их нет».</blockquote></div>
+    <div class="card"><h3>Система вместо хаоса</h3><blockquote>«Регламент - это инструкция плюс мотивация».</blockquote><p class="note">Подача: короткая сцена паники (роды в самолёте, горящий двигатель), потом «делай раз, два, три».</p></div>
+    <div class="card"><h3>Образно и с юмором</h3><blockquote>«Вставьте деталь А в отверстие Б. Если вы сделали неправильно, деталь вставят вам. Это тоже регламент».</blockquote></div>
+    <div class="card"><h3>Прямо, без пафоса</h3><blockquote>«Обучиться - это низкоэнергетическое действие».</blockquote></div>
+    <div class="card"><h3>Человек целиком</h3><blockquote>«Психолог - это просто гигиена, как душ, только внутри».</blockquote></div>
+   </div>
+   <div class="two" style="margin-top:14px">
+    <div class="card yes"><h3>Говорим</h3><ul>
+     <li>Маркер собственника в первой фразе: команда, выручка, отдел, управляющий</li>
+     <li>Ваши слова: регламент, ТЗ, «тушение пожаров», «машина вместо ручного управления»</li>
+     <li>Ваши истории: болотные сапоги, Додо Пицца, роды в самолёте, кит на гарпуне</li>
+     <li>Подписи коротко, по пунктам, на «вы», 300-700 знаков</li>
+    </ul></div>
+    <div class="card no"><h3>Не говорим</h3><ul>
+     <li>Пафос «успешного успеха» и голос диктора</li>
+     <li>«Пройди тест», «забери чек-лист», «бесплатно для всех»</li>
+     <li>«x10 за месяц», «без усилий»</li>
+     <li>Эзотерику, наезды на людей, канцелярит</li>
+     <li>Одинаковые подписи на сотни роликов</li>
+    </ul></div>
+   </div>
+  </div>
+
+  <div class="gn">
+   <div class="grid">
+    <div class="card"><h3>Кто говорит</h3><p>«Мы», команда и компания. В видео Данил - основатель-практик. Всегда на «вы».</p></div>
+    <div class="card"><h3>Тон</h3><p>Деловой, экспертный, спокойный. Юмор редко и по делу.</p></div>
+    <div class="card"><h3>Про что</h3><p>Помещение, бюджет, окупаемость, кухня, сроки, ошибки запуска.</p></div>
+    <div class="card"><h3>Подача</h3><p>Чек-лист и шаги: «вот что проверить до того, как подписать договор». Девиз: «Порядок в запуске - запуск в порядке!»</p></div>
+   </div>
+   <blockquote>«Самая частая ошибка на старте - кухню проектируют после того, как дизайнер отрезал зал и оставил для кухни что-то небольшое».</blockquote>
+   <div class="two" style="margin-top:14px">
+    <div class="card yes"><h3>Говорим</h3><ul>
+     <li>Объект, концепция, технологическое проектирование, производственная зона, «с нуля до первого гостя», «под ключ»</li>
+     <li>Фильтр в каждом ролике: «если бюджет до 2 млн - ролик не для вас», «для объектов от 100 м²»</li>
+     <li>Цифры: 15 стран, объекты от 10 до 8 000 м², смета фиксируется в договоре</li>
+    </ul></div>
+    <div class="card no"><h3>Не говорим</h3><ul>
+     <li>«Чек-лист по оптимизации больничных», хэштеги «мемы, мемасики»</li>
+     <li>Самореклама без пользы: раздражает зрителей</li>
+     <li>Музыка поверх речи в длинных видео</li>
+    </ul></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- КОНКУРЕНТЫ -->
+<section id="konk">
+ <div class="w">
+  <h2>Конкуренты <span class="tag gn">ГастроНорма</span><span class="tag en">Данил и Enter</span></h2>
+  <p class="lead">Смотрели профили, ролики за последние 6 месяцев и комментарии. Данные на 15-16 декабря.</p>
+
+  <div class="gn">
+   <div class="card hot" style="margin-bottom:14px"><span class="k">Наше место:</span> никто не фильтрует бюджет, никто не показывает проект целиком (концепция + кухня + дизайн + смета) и не разбирает чертежи, хотя зрители об этом просят.</div>
+   <div class="comp">
+    <div class="co"><b>Ойбек Хо / XOGROUP</b> <span class="tag">прямой конкурент</span><div class="m">«900+ ресторанов в 45 странах». IG 81,9 тыс., YouTube 39,3 тыс. Зовёт кодовым словом «ресторан»: 120 тыс. просмотров и 550 комментариев, но без фильтра.</div><div class="links"><a href="https://www.instagram.com/oybek.xo/">Instagram</a><a href="https://www.youtube.com/@oybek_xo">YouTube</a></div></div>
+    <div class="co"><b>Bro Buro</b><div class="m">Дизайн ресторанов, СПб и Дубай. IG 28 тыс., YouTube 31,7 тыс. Лучшие ролики - визуализация проекта → реализация.</div><div class="links"><a href="https://www.instagram.com/broburo.pro/">Instagram</a><a href="https://www.youtube.com/@BroBuro">YouTube</a></div></div>
+    <div class="co"><b>Дмитрий Левицкий</b> <span class="tag">ориентир</span><div class="m">Ресторатор, IG 183 тыс. «Почему фреш стоит 1 200 ₽» - 368 тыс., но спорят гости, а не владельцы.</div><div class="links"><a href="https://www.instagram.com/dmitry_levitsky/">Instagram</a><a href="https://www.youtube.com/@levitskychannel">YouTube</a></div></div>
+    <div class="co"><b>Дима Борисов</b> <span class="tag">ориентир</span><div class="m">YouTube 58,5 тыс. «5 ошибок начинающего ресторатора» - 411 тыс.</div><div class="links"><a href="https://www.youtube.com/@RestoratorBorysov">YouTube</a></div></div>
+    <div class="co"><b>TheFoodHubGroup</b><div class="m">Открытие под ключ, подбор помещений. YouTube 2,5 тыс., интервью с Новиковым - 31 тыс.</div><div class="links"><a href="https://www.youtube.com/@TheFoodHubGroup">YouTube</a></div></div>
+    <div class="co"><b>Алексей Овтин</b><div class="m">«300+ проектов». YouTube 4,3 тыс., охват дают ролики-путешествия, не бизнес.</div><div class="links"><a href="https://www.youtube.com/@OFFTIN">YouTube</a></div></div>
+    <div class="co"><b>Амина Фатуллаева</b><div class="m">Антикризис для действующих ресторанов. YouTube 4,5 тыс.</div><div class="links"><a href="https://www.youtube.com/@aminafatullaeva">YouTube</a></div></div>
+    <div class="co"><b>Panga Group</b><div class="m">Обучение HoReCa, клуб 20-60 тыс. ₽. С октября почти не публикуется.</div><div class="links"><a href="https://www.youtube.com/@pangagroup1">YouTube</a></div></div>
+   </div>
+  </div>
+
+  <div class="en">
+   <div class="card hot" style="margin-bottom:14px"><span class="k">Наше место:</span> никто не говорит изнутри офлайн-бизнеса, у конкурентов Enter нет кодовых слов в роликах, и никто не фильтрует сегмент 300 тыс.-1 млн в месяц.</div>
+   <div class="comp">
+    <div class="co"><b>Павел Гительман</b><div class="m">Тренинг «Команда». IG 412 тыс., YouTube 89,9 тыс. Рилсы про делегирование набирают 0,4-3,6 млн.</div><div class="links"><a href="https://www.instagram.com/pavelgitelman/">Instagram</a><a href="https://www.youtube.com/@potok_gitelman">YouTube</a></div></div>
+    <div class="co"><b>Александр Высоцкий</b><div class="m">Регламенты, оргсхема, KPI. YouTube 262 тыс. Самая выстроенная воронка: бот с лид-магнитом → мастер-класс → диагностика «работаем не со всеми». С декабря зовёт словом СИСТЕМА.</div><div class="links"><a href="https://www.instagram.com/alexvisotsky/">Instagram</a><a href="https://www.youtube.com/@alexvisotsky">YouTube</a></div></div>
+    <div class="co"><b>Михаил Гребенюк</b><div class="m">YouTube 519 тыс., TG 246 тыс. Фильм о «Кофемании» - 1,27 млн, «Разбор на миллион» - 427 тыс.</div><div class="links"><a href="https://www.youtube.com/@grebenukm">YouTube</a><a href="https://t.me/grebenukm">Telegram</a></div></div>
+    <div class="co"><b>Оскар Хартманн</b><div class="m">Крупные собственники. IG 795 тыс., YouTube 612 тыс. Анкета с оборотом до разговора.</div><div class="links"><a href="https://www.instagram.com/oskar_hartmann/">Instagram</a><a href="https://www.youtube.com/@oskar_hartmann1">YouTube</a></div></div>
+    <div class="co"><b>Максим Батырев</b><div class="m">Управление людьми. IG ~182 тыс., YouTube 86,7 тыс.</div><div class="links"><a href="https://www.instagram.com/maxim_batyrev/">Instagram</a><a href="https://www.youtube.com/@maxim_batyrev">YouTube</a></div></div>
+    <div class="co"><b>Александр Фридман</b><div class="m">Регулярный менеджмент, аудитория - руководители. YouTube 32,6 тыс.</div><div class="links"><a href="https://www.youtube.com/@aleksandrfridman">YouTube</a></div></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ТЕМЫ -->
+<section id="temy">
+ <div class="w">
+  <h2>Темы на первые 2 недели <span class="tag gn">ГастроНорма</span><span class="tag en">Данил и Enter</span></h2>
+  <p class="lead">Предлагаем темы, на которые у конкурентов уже есть хиты за последние полгода, в Вашей подаче и с фильтром по деньгам. Все снимаются в офисе, без гостей. Дни считаем от дня съёмки.</p>
+
+  <div class="gn cal">
+   <div class="row"><div class="d">Вт 1</div><div><b>Что открывать в 2027 и куда не вкладываться</b> <span class="cw">2027</span><small>У Ойбека Хо Shorts в 29 раз выше обычного, рилс - 120 тыс. Срочно, пока декабрь-январь. С фильтром «для бюджета от 2,5 млн».</small></div></div>
+   <div class="row"><div class="d">Чт 1</div><div><b>Ошибка, которая стоила владельцу N млн</b> <span class="cw">РАСЧЁТ</span><small>Ойбек Хо, в 6 раз выше обычного. Реальные случаи ГастроНормы без названий: помещение, кухня, мощности.</small></div></div>
+   <div class="row"><div class="d">Вт 2</div><div><b>Почему ресторан стоит 20 млн, а не 5: разбор сметы</b> <span class="cw">РАСЧЁТ</span><small>Механика «почему столько стоит» дала Левицкому 368 тыс. Сам отсекает маленькие бюджеты.</small></div></div>
+   <div class="row"><div class="d">Чт 2</div><div><b>Уже вложили, и что-то не так: что делать</b> <span class="cw">РАСЧЁТ</span><small>Борисов, в 2,3 раза выше обычного, плюс самый популярный вопрос под его «5 ошибками».</small></div></div>
+   <p class="note">Позже, когда будут визуализации и фото объектов: «Готовый проект: визуализация → реализация» (у Bro Buro в 4-5 раз выше обычного), «Как подрядчики обманывают инвестора», рубрика «Разбор чертежа».</p>
+  </div>
+
+  <div class="en cal">
+   <div class="row"><div class="d">Пн 1</div><div><b>Вы стали человеком, без которого в компании ничего не двигается</b> <span class="cw">РАЗБОР</span><small>Гительман 391 тыс., Высоцкий 74,8 тыс. Ваша подача: 3 признака + история клиента Enter.</small></div></div>
+   <div class="row"><div class="d">Ср 1</div><div><b>Управляющий несёт Вам всё, что горит</b> <span class="cw">РАЗБОР</span><small>Гительман 1 млн. Правило «какие решения принимают без меня» = регламент на одну страницу.</small></div></div>
+   <div class="row"><div class="d">Пт 1</div><div><b>Вы сами учите сотрудников не работать</b> <span class="cw">РАЗБОР</span><small>Высоцкий, в 2,3 раза выше обычного. Примеры из ресторанов и Enter.</small></div></div>
+   <div class="row"><div class="d">Пн 2</div><div><b>Штрафы для сотрудников: работают или нет</b> <span class="cw">РАЗБОР</span><small>Левицкий 175 тыс. Вы знаете это и со стороны ресторанов, и со стороны системы.</small></div></div>
+   <div class="row"><div class="d">Ср 2</div><div><b>Первый регламент пишется за 30 минут, и он кривой - это нормально</b> <span class="cw">РАЗБОР</span><small>Тема перфекционизма у Гительмана - 3,6 млн.</small></div></div>
+   <div class="row"><div class="d">Пт 2</div><div><b>Бизнес без Вас стоит решений, а не денег</b> <span class="cw">РАЗБОР</span><small>Гительман 288 тыс.</small></div></div>
+   <p class="note">Позже: «Моя ошибка в бизнесе, которая стоила N» (нужна Ваша реальная история) и интервью с клиентом «было → стало» (нужен гость и студия).</p>
+  </div>
+  <p class="note" style="margin-top:12px">Не берём, хотя у конкурентов это даёт охват: юмор, еду и подачу блюд, путешествия, споры о ценах без фильтра. Там смотрят гости ресторанов, а не владельцы.</p>
+ </div>
+</section>
+
+<!-- ВОРОНКА -->
+<section id="voronka">
+ <div class="w">
+  <h2>Воронка <span class="tag gn">ГастроНорма</span><span class="tag en">Данил и Enter</span></h2>
+  <p class="lead">Два отдельных бота, по одному на направление. Бота делает Ваш сотрудник, ТЗ готовим мы.</p>
+  <div class="two">
+   <ol class="flow gn">
+    <li><b>Ролик с маркером масштаба</b>«Бюджет на открытие от 3 млн», «если помещение уже есть»</li>
+    <li><b>Кодовое слово РАСЧЁТ</b>Instagram - в директ; YouTube и ВК - бот в Telegram по ссылке из закреплённого комментария</li>
+    <li><b>Бот ГастроНормы</b>Присылает расчёт бюджета заведения и спрашивает: формат, город, бюджет проекта</li>
+    <li><div class="split"><div><b>От 2,5 млн</b>Заявка в Битрикс с кодом ролика, звонок в тот же день: проверка помещения и бюджета с архитектором</div><div><b>Меньше</b>Материал и ссылка на Telegram-канал</div></div></li>
+   </ol>
+   <ol class="flow en">
+    <li><b>Ролик с маркером масштаба</b>«Если у вас команда от 10 человек», «если бизнес держится на вас»</li>
+    <li><b>Кодовое слово РАЗБОР</b>Instagram - в директ; YouTube и ВК - бот в Telegram по ссылке из закреплённого комментария</li>
+    <li><b>Бот Enter</b>Присылает диагностику «на чём держится Ваш бизнес» и спрашивает: сфера, выручка, сколько человек в команде</li>
+    <li><div class="split"><div><b>Доход от 300 тыс.</b>Заявка в Битрикс, звонок в тот же день: 30 минут разбора с Вами</div><div><b>Остальные</b>Telegram-канал на прогрев</div></div></li>
+   </ol>
+   <div class="card">
+    <h3>Telegram-канал - прогрев</h3>
+    <p>Один живой канал @danilgerasimidi, подписчиков @free4biz переводим туда. 3-4 поста в неделю: разборы, кейсы, объекты ГастроНормы изнутри. Раз в месяц эфир или мастер-класс с записью на разбор.</p>
+    <h3>Отчёт каждую неделю</h3>
+    <div class="chain"><span>написали слово</span><em>→</em><span>ответили боту</span><em>→</em><span>квалифицированные</span><em>→</em><span>созвоны</span><em>→</em><span>сделки</span></div>
+    <p class="note">Сразу видно, какой ролик приводит клиентов, а какой только просмотры.</p>
+    <p class="gn note"><b>Реклама ГастроНормы</b> - в эту же связку вместо анкеты Meta.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- МЕТКИ -->
+<section id="metki">
+ <div class="w">
+  <h2>Метки: какой ролик принёс заявку</h2>
+  <p class="lead">Старые метки не трогаем: по ним в Битриксе уже есть история. Новые ссылки делаем по единой схеме.</p>
+  <div class="chain"><span>ролик с кодом</span><em>→</em><span>ссылка с меткой или кодовое слово</span><em>→</em><span>квиз или сайт</span><em>→</em><span>Битрикс</span><em>→</em><span>квалификация</span><em>→</em><span>отчёт</span></div>
+  <div class="grid" style="margin-top:12px">
+   <div class="card"><h3>Код ролика</h3><p>У каждого ролика свой код, например <b>gn-1216-1</b> - ГастроНорма, 16 декабря, ролик №1. Он стоит и в контент-плане, и в ссылке, поэтому заявку можно связать с конкретным роликом.</p></div>
+   <div class="card"><h3>Уже сделано</h3><p>В таблице доступов вкладка «UTM 2027» собирает ссылку сама. В контент-плане появились колонки «Код ролика» и «UTM-ссылка или бот».</p></div>
+   <div class="card"><h3>Где ссылка, где слово</h3><p>В Reels и Shorts ссылки не кликаются, поэтому там кодовое слово, а метку ставит бот. Ссылки - в описаниях, сторис, Telegram и длинных видео.</p></div>
+   <div class="card"><h3>Что добавим</h3><p>Новые метки для YouTube ГастроНормы, Telegram @danilgerasimidi и Rutube. В квизы - вопрос «Откуда о нас узнали?».</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- ПЛАН -->
+<section id="plan">
+ <div class="w">
+  <h2>План действий</h2>
+  <div class="steps">
+   <div class="card"><h3>На этой неделе</h3><ul>
+    <li>ТЗ двух ботов, ГастроНормы и Enter, для Вашего сотрудника</li>
+    <li>Упаковка профилей Instagram и YouTube: описания, закреплённые комментарии, ссылки с метками</li>
+    <li>Сценарии под день съёмки</li>
+    <li>Проверка с Анной Панченко, доходят ли метки до Битрикса</li>
+   </ul></div>
+   <div class="card"><h3>После съёмки</h3><ul>
+    <li>Монтаж коротких роликов и отложенный постинг на всех площадках</li>
+    <li>~20 роликов и 8 каруселей в месяц на два аккаунта</li>
+    <li>Запуск Telegram-канала как прогрева</li>
+   </ul></div>
+   <div class="card"><h3>Каждую неделю</h3><ul>
+    <li>Отчёт по заявкам: какие ролики приводят квалифицированных</li>
+    <li>Что не работает - останавливаем, что работает - усиливаем</li>
+   </ul></div>
+   <div class="card hot"><h3>До 1 января</h3><ul>
+    <li>Решение по Rutube и закону о рекламе</li>
+    <li>Все ссылки в новых публикациях - с метками</li>
+   </ul></div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer><div class="w">Монитор подготовлен 16.12.2026. Цифры конкурентов - публичные данные их аккаунтов на 15-16 декабря.</div></footer>
+
+<script>
+{
+const btns=[...document.querySelectorAll('.seg button')];
+function setDir(d){
+ document.body.dataset.dir=d;
+ btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===d?'true':'false'));
+ try{localStorage.setItem('dir',d)}catch(e){}
+}
+btns.forEach(b=>b.addEventListener('click',()=>setDir(b.dataset.d)));
+let saved=null;try{saved=localStorage.getItem('dir')}catch(e){}
+if(saved==='gn'||saved==='en')setDir(saved);
+}
+</script>
+</body>
+</html>
